@@ -7,7 +7,7 @@
       "Name": "Split",
       "UUID": "com.asuka.herdr.split",
       "Icon": "imgs/actions/split/icon",
-      "Tooltip": "Tap: split side-by-side — new pane appears on the right (Ctrl+Alt+V). Hold: split stacked — new pane appears below (Ctrl+Alt+-).",
+      "Tooltip": "Tap: split side-by-side — new pane appears on the right (Ctrl+Alt+V). Hold: split stacked — new pane appears below (Ctrl+Alt+H).",
       "Controllers": [
         "Keypad"
       ],
@@ -49,7 +49,7 @@
       "Name": "Swap",
       "UUID": "com.asuka.herdr.swap",
       "Icon": "imgs/actions/swap/icon",
-      "Tooltip": "Tap: swap the focused pane with the pane to the right (Ctrl+Alt+L). Hold: swap the focused pane with the pane below (Ctrl+Alt+J).",
+      "Tooltip": "Tap: swap the focused pane with the pane to the right (Ctrl+Alt+L). Hold: swap the focused pane with the pane below (Ctrl+Alt+S).",
       "Controllers": [
         "Keypad"
       ],

@@ -67,8 +67,8 @@ export const COMMANDS: readonly Command[] = [
 		},
 		long: {
 			label: "Split",
-			tooltip: "Hold: split stacked — new pane appears below (Ctrl+Alt+-).",
-			send: chord("-"),
+			tooltip: "Hold: split stacked — new pane appears below (Ctrl+Alt+H).",
+			send: chord("h"),
 		},
 	},
 	{
@@ -90,8 +90,8 @@ export const COMMANDS: readonly Command[] = [
 		},
 		long: {
 			label: "Swap",
-			tooltip: "Hold: swap the focused pane with the pane below (Ctrl+Alt+J).",
-			send: chord("j"),
+			tooltip: "Hold: swap the focused pane with the pane below (Ctrl+Alt+S).",
+			send: chord("s"),
 		},
 	},
 	{

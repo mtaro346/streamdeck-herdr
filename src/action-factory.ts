@@ -6,11 +6,20 @@ import {
 	streamDeck,
 } from "@elgato/streamdeck";
 
-import type { Command, CommandAction } from "./commands.js";
+import type { Command, CommandAction, SendAction } from "./commands.js";
 import { LONG_PRESS_MS } from "./commands.js";
 import { sendToTerminal } from "./keystroke.js";
 
 type EmptySettings = Record<string, never>;
+
+function describeSend(send: SendAction): string {
+	if (send.kind === "text") {
+		return `type "${send.text}"`;
+	}
+	return send.sequence
+		.map((step) => (step.type === "wait" ? `wait ${step.ms}ms` : [...(step.mods ?? []), step.char].join("+")))
+		.join(", ");
+}
 
 export function actionUuid(command: Command): string {
 	return `com.asuka.herdr.${command.id}`;
@@ -32,14 +41,15 @@ export function buildActionInstance(command: Command): SingletonAction<EmptySett
 
 		override async onKeyDown(ev: KeyDownEvent<EmptySettings>): Promise<void> {
 			if (!command.long) {
-				await this.run(command.primary);
+				await this.run(command.primary, "tap");
 				return;
 			}
 
+			streamDeck.logger.info(`${command.id}: key down — arming ${LONG_PRESS_MS}ms hold timer`);
 			const longAction = command.long;
 			const timeoutId = setTimeout(() => {
 				this.pending.delete(ev.action.id);
-				void this.run(longAction);
+				void this.run(longAction, "HOLD");
 			}, LONG_PRESS_MS);
 			this.pending.set(ev.action.id, timeoutId);
 		}
@@ -49,15 +59,16 @@ export function buildActionInstance(command: Command): SingletonAction<EmptySett
 			if (timeoutId === undefined) {
 				// No `long` action (already fired on key-down), or the long-press
 				// timer already fired and ran — nothing left to do.
+				streamDeck.logger.info(`${command.id}: key up — nothing pending (hold already fired or tap-only)`);
 				return;
 			}
 			clearTimeout(timeoutId);
 			this.pending.delete(ev.action.id);
-			await this.run(command.primary);
+			await this.run(command.primary, "tap");
 		}
 
-		private async run(step: CommandAction): Promise<void> {
-			streamDeck.logger.info(`pressed: ${command.id} — ${step.label}`);
+		private async run(step: CommandAction, kind: "tap" | "HOLD"): Promise<void> {
+			streamDeck.logger.info(`${command.id}: ${kind} — ${describeSend(step.send)}`);
 			await sendToTerminal(step.send);
 		}
 	}
