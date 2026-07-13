@@ -1,0 +1,7 @@
+node_modules/
+com.asuka.herdr.sdPlugin/node_modules/
+com.asuka.herdr.sdPlugin/bin/
+com.asuka.herdr.sdPlugin/logs/
+com.asuka.herdr.streamDeckPlugin
+*.log
+.DS_Store

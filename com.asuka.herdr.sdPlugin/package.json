@@ -1,0 +1,9 @@
+{
+	"name": "herdr-streamdeck-plugin-runtime",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"dependencies": {
+		"@nut-tree-fork/nut-js": "^4.2.6"
+	}
+}
